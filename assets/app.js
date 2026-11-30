@@ -160,12 +160,12 @@
     var cat = catOf(it);
     var h = hue(it.u);
     var avatar = "https://media.tgbox.cc/avatars/" + encodeURIComponent(it.u) + ".jpg";
-    var detail = D.site + "/detail/" + encodeURIComponent(it.u) + "/";
+    var link = "detail.html?u=" + encodeURIComponent(it.u);
     var tags = (it.g || []).slice(0, 2).map(function (g) { return esc(TAGS[g] || g); });
-    var tagHTML = tags.length ? '<span class="tags">' + tags.map(function (t) { return "<span>#</span>" + t; }).join(" ") + "</span>" : "";
+    var tagHTML = tags.length ? '<span class="tags">' + tags.map(function (t) { return "#" + t; }).join(" ") + "</span>" : "";
 
     return '<article class="card">' +
-      '<a class="thumb" href="' + detail + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" ' +
+      '<a class="thumb" href="' + link + '" tabindex="-1" aria-hidden="true" ' +
         'style="background:hsl(' + h + ' 42% 52%)">' +
         '<span>' + esc(initials(it.t)) + '</span>' +
         '<img src="' + avatar + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
@@ -173,7 +173,7 @@
       '</a>' +
       '<div class="card-main">' +
         '<h3 class="card-title">' +
-          '<a class="name" href="' + detail + '" target="_blank" rel="noopener">' + highlight(it.t, state.q) + '</a>' +
+          '<a class="name" href="' + link + '">' + highlight(it.t, state.q) + '</a>' +
           (it.v ? '<svg class="vbadge" viewBox="0 0 24 24" fill="currentColor" aria-label="官方认证"><path d="M12 1.8l2.4 1.9 3-.3 1 2.9 2.6 1.6-1 2.9 1 2.9-2.6 1.6-1 2.9-3-.3L12 22.2l-2.4-1.9-3 .3-1-2.9L3 16.1l1-2.9-1-2.9 2.6-1.6 1-2.9 3 .3z"/><path d="M10.7 15.3l-2.6-2.6 1.3-1.3 1.3 1.3 3.9-3.9 1.3 1.3z" fill="var(--surface)"/></svg>' : '') +
         '</h3>' +
         '<p class="desc">' + esc(descOf(it)) + '</p>' +
@@ -186,9 +186,6 @@
           tagHTML +
         '</div>' +
       '</div>' +
-      '<a class="tg-link" href="https://t.me/' + encodeURIComponent(it.u) + '" target="_blank" rel="noopener nofollow" title="在 Telegram 中打开" aria-label="在 Telegram 中打开">' +
-        '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5l18.3-7.1c.8-.3 1.6.2 1.7 1.2z"/></svg>' +
-      '</a>' +
     '</article>';
   }
 
