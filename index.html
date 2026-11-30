@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram 资源索引 · 652 个精选频道、群组与机器人</title>
+<meta name="description" content="按订阅数排序的中文 Telegram 频道、群组与机器人索引，支持分类筛选与全文搜索。数据每日同步自 tgbox.cc。">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f86c9'/%3E%3Cpath d='M14 32l30-13-6 27-9-8-7 6 2-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5l18.3-7.1c.8-.3 1.6.2 1.7 1.2z"/></svg>
+        </span>
+        <div class="brand-text">
+          <p class="kicker">AWESOME TELEGRAM · 中文精选</p>
+          <h1>电报资源索引</h1>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+
+    <p class="lede">
+      收录 <strong id="sTotal">652</strong> 个公开的 Telegram 频道、群组与机器人，带真实订阅数、认证标识与分类标签。
+      可按订阅规模排序，也可直接搜索感兴趣的领域。数据每日从 <a href="https://tgbox.cc" target="_blank" rel="noopener">tgbox.cc</a> 同步。
+    </p>
+
+    <div class="searchbox">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索频道、群组、机器人，或输入关键词如 AI、影视、VPS、空投" autocomplete="off" spellcheck="false" aria-label="搜索">
+      <kbd>/</kbd>
+      <button id="qClear" class="q-clear" type="button" aria-label="清空搜索" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <div class="wrap toolbar-inner">
+    <div class="seg" id="segKind" role="tablist" aria-label="类型">
+      <button class="seg-btn is-on" data-kind="all" role="tab" aria-selected="true">全部</button>
+      <button class="seg-btn" data-kind="channel" role="tab" aria-selected="false">频道</button>
+      <button class="seg-btn" data-kind="group" role="tab" aria-selected="false">群组</button>
+      <button class="seg-btn" data-kind="bot" role="tab" aria-selected="false">机器人</button>
+    </div>
+
+    <div class="toolbar-right">
+      <label class="switch" title="只显示简介为中文的条目">
+        <input type="checkbox" id="zhOnly">
+        <span class="switch-track"><span class="switch-dot"></span></span>
+        <span class="switch-label">仅中文</span>
+      </label>
+      <div class="select-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+        <select id="sort" aria-label="排序">
+          <option value="members">按订阅数</option>
+          <option value="new">按收录时间</option>
+          <option value="name">按名称</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="chips" id="chips" aria-label="分类筛选"></div>
+  <div class="result-line">
+    <span id="count">—</span>
+    <button id="resetFilters" type="button" hidden>重置筛选</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p class="empty-title">没有匹配的条目</p>
+    <p class="empty-sub">换个关键词，或者把类型切回「全部」。</p>
+  </div>
+  <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+  <div class="more-wrap"><button id="more" class="more" type="button" hidden>加载更多</button></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>
+      数据每日同步自 <a href="https://tgbox.cc" target="_blank" rel="noopener">tgbox.cc</a>
+      （原始列表 <a href="https://github.com/TGrpg/awesome-telegram" target="_blank" rel="noopener">awesome-telegram</a>，CC BY-NC-ND 4.0）。
+      本站仅做展示与检索，不对第三方频道内容负责；订阅前请自行甄别。
+    </p>
+    <p class="foot-meta">
+      <span id="generated">—</span>
+      <span class="dot">·</span>
+      <span>共 <b id="sAll">1306</b> 个条目在完整目录中，本站收录其中 <b id="sCur">652</b> 个</span>
+    </p>
+  </div>
+</footer>
+
+<script src="data/entries.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
