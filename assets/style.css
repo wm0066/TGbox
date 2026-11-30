@@ -920,7 +920,8 @@ html[data-theme="dark"] .btn-primary:hover { background: #6cc1ea; }
   .davatar { width: 58px; height: 58px; border-radius: 15px; font-size: 22px; }
   .dhead { gap: 12px; }
   .dstat-num { font-size: 22px; }
-  .dmeta { grid-template-columns: 1fr; }
+  .dmeta { grid-template-columns: repeat(2, 1fr); }
+  .dmeta > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .dactions { flex-direction: column; align-items: stretch; gap: 8px; }
   .dactions .btn { width: 100%; justify-content: center; }
   .rel { grid-template-columns: 1fr; }
